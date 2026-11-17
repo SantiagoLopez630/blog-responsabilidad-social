@@ -1,99 +1,79 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
-type IconName = "arrow" | "building" | "calendar" | "chevron" | "clock" | "food" | "instagram" | "leaf" | "linkedin" | "map" | "menu" | "people" | "quote" | "store" | "x"
+type IconName = "book" | "chart" | "code" | "brain" | "question" | "check" | "menu" | "arrow" | "play" | "reset"
 
-function Icon({
-  name,
-  className = "size-5",
-}: {
-  name: IconName
-  className?: string
-}) {
+const sections = [
+  ["portada", "Portada", "01"],
+  ["introduccion", "Introducción", "02"],
+  ["fundamentos", "Fundamentos teóricos", "03"],
+  ["laboratorio", "Laboratorio y gráficas", "04"],
+  ["codigo", "Código e IDE", "05"],
+  ["preguntas", "Análisis reflexivo", "06"],
+  ["ods", "ODS y Proyecto social", "07"],
+  ["conclusiones", "Conclusiones y referencias", "08"],
+]
+
+function Icon({ name, size = 20 }: { name: IconName size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
-    arrow: (
+    book: (
       <>
-        <path d="M5 12h14M13 6l6 6-6 6" />
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
+        <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5z" />
       </>
     ),
-    building: (
+    chart: (
       <>
-        <path d="M3 21h18M6 21V6l6-3 6 3v15M9 9h.01M9 13h.01M15 9h.01M15 13h.01M10 21v-4h4v4" />
+        <path d="M4 19V9" />
+        <path d="M10 19V5" />
+        <path d="M16 19v-7" />
+        <path d="M22 19H2" />
       </>
     ),
-    calendar: (
+    code: (
       <>
-        <path d="M6 2v3M18 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2Z" />
-        <path d="M7 13h3v3H7z" />
+        <path d="m8 9-4 3 4 3" />
+        <path d="m16 9 4 3-4 3" />
+        <path d="m14 5-4 14" />
       </>
     ),
-    chevron: <path d="m9 18 6-6-6-6" />,
-    clock: (
+    brain: (
+      <>
+        <path d="M9.5 4.5A3 3 0 0 0 4 6a3 3 0 0 0 .4 1.5A4 4 0 0 0 5 15a3 3 0 0 0 4.5 3.9V4.5Z" />
+        <path d="M14.5 4.5A3 3 0 0 1 20 6a3 3 0 0 1-.4 1.5A4 4 0 0 1 19 15a3 3 0 0 1-4.5 3.9V4.5Z" />
+        <path d="M9.5 9H7m7.5 3H18M9.5 15H7" />
+      </>
+    ),
+    question: (
       <>
         <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
+        <path d="M9.5 9a2.6 2.6 0 1 1 4 2.2c-1 .7-1.5 1.1-1.5 2.3" />
+        <path d="M12 17h.01" />
       </>
     ),
-    food: (
-      <>
-        <path d="M6 3v8M3.5 3v5A2.5 2.5 0 0 0 6 10.5 2.5 2.5 0 0 0 8.5 8V3M6 10.5V21M16 3c-2 2-3 5-3 8h5V3h-2ZM18 11v10" />
-      </>
-    ),
-    instagram: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <path d="M17.5 6.5h.01" />
-      </>
-    ),
-    leaf: (
-      <>
-        <path d="M20 4C12 4 6 7 6 13c0 3 2 5 5 5 6 0 9-7 9-14Z" />
-        <path d="M4 21c2-6 6-9 12-12" />
-      </>
-    ),
-    linkedin: (
-      <>
-        <path d="M7 9v12H3V9h4ZM5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM11 21V9h4v2c1-1.5 2.5-2.5 4.5-2 2 .5 2.5 2 2.5 5v7h-4v-6c0-2-.5-3-1.5-3S15 13 15 15v6h-4Z" />
-      </>
-    ),
-    map: (
-      <>
-        <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" />
-        <path d="M9 3v15M15 6v15" />
-      </>
-    ),
+    check: <path d="m5 12 4 4L19 6" />,
     menu: (
       <>
         <path d="M4 7h16M4 12h16M4 17h16" />
       </>
     ),
-    people: (
+    arrow: (
       <>
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3 20c0-4 2-7 6-7s6 3 6 7M16 5a3 3 0 0 1 0 6M16 13c3 0 5 2 5 6" />
+        <path d="M5 12h14" />
+        <path d="m14 7 5 5-5 5" />
       </>
     ),
-    quote: (
+    play: <path d="m8 5 11 7-11 7z" />,
+    reset: (
       <>
-        <path d="M5 11h5v8H3v-6c0-5 2-8 6-9M16 11h5v8h-7v-6c0-5 2-8 6-9" />
-      </>
-    ),
-    store: (
-      <>
-        <path d="M3 9h18l-2-5H5L3 9ZM5 9v11h14V9M9 20v-6h6v6" />
-        <path d="M3 9c0 2 3 3 4.5 1.5C9 12 12 12 13.5 10.5 15 12 18 11 18 9" />
-      </>
-    ),
-    x: (
-      <>
-        <path d="M5 5l14 14M19 5 5 19" />
+        <path d="M4 12a8 8 0 1 0 2.3-5.7L4 9" />
+        <path d="M4 4v5h5" />
       </>
     ),
   }
-
   return (
     <svg
-      className={className}
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -107,690 +87,867 @@ function Icon({
   )
 }
 
-const posts = [
-  {
-    no: "01",
-    title: "El desperdicio también deja huella",
-    type: "Concientización",
-    color: "bg-[#DFF3E8]",
-    icon: "leaf" as IconName,
-  },
-  {
-    no: "02",
-    title: "Así funciona la conexión solidaria",
-    type: "App mockup",
-    color: "bg-[#FFF0DF]",
-    icon: "map" as IconName,
-  },
-  {
-    no: "03",
-    title: "Tu comercio puede ser parte del cambio",
-    type: "Comerciantes",
-    color: "bg-[#E5EEF0]",
-    icon: "store" as IconName,
-  },
-  {
-    no: "04",
-    title: "Alianzas que alimentan comunidad",
-    type: "Albergues",
-    color: "bg-[#F5E9DC]",
-    icon: "people" as IconName,
-  },
-  {
-    no: "05",
-    title: "Cuando lo circular se vuelve cotidiano",
-    type: "Economía circular",
-    color: "bg-[#E9F2DB]",
-    icon: "arrow" as IconName,
-  },
-  {
-    no: "06",
-    title: "Sé parte de nuestra primera ruta",
-    type: "Lanzamiento beta",
-    color: "bg-[#FDE8D6]",
-    icon: "calendar" as IconName,
-  },
-]
+function SectionTitle({
+  eyebrow,
+  title,
+  intro,
+}: {
+  eyebrow: string
+  title: string
+  intro?: string
+}) {
+  return (
+    <div className="section-heading">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
+  )
+}
 
-function AppMockup() {
+function MetricChart() {
+  const pointsA = "35,178 94,170 153,157 212,135 271,101 330,45"
+  const pointsB = "35,178 94,174 153,168 212,158 271,143 330,119"
   return (
     <div
-      className="relative mx-auto w-full max-w-[500px] py-6 lg:py-0"
-      aria-label="Prototipo visual de la aplicación Rescate Alimentario"
+      className="chart-wrap"
+      aria-label="Gráfica de estados evaluados por profundidad"
     >
-      <div className="absolute left-0 top-20 hidden rounded-2xl bg-white p-4 shadow-xl sm:block">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-[#E4F7EC] text-[#168C4A]">
-            <Icon name="food" />
-          </span>
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[#82908B]">
-              Alimentos disponibles
-            </p>
-            <p className="text-lg font-extrabold text-[#19342A]">24 kg</p>
-          </div>
+      <svg viewBox="0 0 370 220" role="img">
+        {[45, 85, 125, 165].map((y) => (
+          <line key={y} x1="35" x2="345" y1={y} y2={y} className="gridline" />
+        ))}
+        <line x1="35" x2="35" y1="25" y2="185" className="axis" />
+        <line x1="35" x2="345" y1="185" y2="185" className="axis" />
+        <polyline points={pointsA} className="line line-gold" />
+        <polyline points={pointsB} className="line line-blue" />
+        {[35, 94, 153, 212, 271, 330].map((x, i) => (
+          <g key={x}>
+            <circle
+              cx={x}
+              cy={[178, 170, 157, 135, 101, 45][i]}
+              r="4"
+              className="dot-gold"
+            />
+            <circle
+              cx={x}
+              cy={[178, 174, 168, 158, 143, 119][i]}
+              r="4"
+              className="dot-blue"
+            />
+            <text x={x} y="204" textAnchor="middle">
+              {i + 2}
+            </text>
+          </g>
+        ))}
+        <text x="6" y="34">
+          100k
+        </text>
+        <text x="12" y="170">
+          0
+        </text>
+      </svg>
+      <div className="legend">
+        <span>
+          <i className="gold" /> Minimax
+        </span>
+        <span>
+          <i className="blue" /> Alfa-Beta
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function TimeChart() {
+  return (
+    <div className="chart-wrap" aria-label="Gráfica de tiempo de ejecución">
+      <svg viewBox="0 0 370 220" role="img">
+        {[45, 85, 125, 165].map((y) => (
+          <line key={y} x1="35" x2="345" y1={y} y2={y} className="gridline" />
+        ))}
+        <line x1="35" x2="35" y1="25" y2="185" className="axis" />
+        <line x1="35" x2="345" y1="185" y2="185" className="axis" />
+        <path
+          d="M35 178 C90 177 130 173 170 164 S235 129 270 105 S315 65 340 37"
+          className="line line-blue"
+        />
+        <path
+          d="M35 177 C105 176 165 170 220 157 S300 137 340 124"
+          className="line line-gold"
+        />
+        {[35, 110, 185, 260, 340].map((x, i) => (
+          <text key={x} x={x} y="204" textAnchor="middle">
+            {[1, 5, 10, 15, 20][i]}
+          </text>
+        ))}
+        <text x="9" y="34">
+          50ms
+        </text>
+        <text x="12" y="170">
+          0
+        </text>
+      </svg>
+      <div className="legend">
+        <span>
+          <i className="blue" /> Sin poda
+        </span>
+        <span>
+          <i className="gold" /> Alfa-Beta
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const matchCode = `def mejor_movimiento(palos: int) -> int:
+    """Devuelve una jugada óptima: tomar de 1 a 3 palos."""
+    resto = palos % 4
+    return resto if resto else 1
+
+def jugar_turno(palos: int, toma: int) -> int:
+    if toma not in range(1, 4) or toma > palos:
+        raise ValueError("Movimiento no válido")
+    return palos - toma
+
+palos = 20
+while palos:
+    toma = mejor_movimiento(palos)
+    palos = jugar_turno(palos, toma)`
+
+const ticCode = `def minimax(tablero, profundidad, alfa, beta, maximiza):
+    resultado = evaluar(tablero)
+    if resultado is not None:
+        return resultado
+
+    if maximiza:
+        mejor = -float("inf")
+        for jugada in disponibles(tablero):
+            tablero[jugada] = "O"
+            valor = minimax(tablero, profundidad + 1, alfa, beta, False)
+            tablero[jugada] = ""
+            mejor = max(mejor, valor)
+            alfa = max(alfa, valor)
+            if beta <= alfa: break
+        return mejor - profundidad
+
+    mejor = float("inf")
+    for jugada in disponibles(tablero):
+        tablero[jugada] = "X"
+        valor = minimax(tablero, profundidad + 1, alfa, beta, True)
+        tablero[jugada] = ""
+        mejor = min(mejor, valor)
+        beta = min(beta, valor)
+        if beta <= alfa: break
+    return mejor + profundidad`
+
+function CodeBlock({ code }: { code: string }) {
+  const highlighted = code.split("\n").map((line, i) => (
+    <div className="code-line" key={i}>
+      <span className="line-number">{i + 1}</span>
+      <code>{line}</code>
+    </div>
+  ))
+  return <div className="code-scroll">{highlighted}</div>
+}
+
+function MatchstickGame() {
+  const [sticks, setSticks] = useState(20)
+  const [message, setMessage] = useState("Tu turno: retira entre 1 y 3 palos.")
+  const [over, setOver] = useState(false)
+  const take = (amount: number) => {
+    if (over || amount > sticks) return
+    const afterPlayer = sticks - amount
+    if (afterPlayer === 0) {
+      setSticks(0)
+      setOver(true)
+      setMessage("Ganaste. Tomaste el último palo.")
+      return
+    }
+    const aiTake = afterPlayer % 4 || 1
+    const next = Math.max(0, afterPlayer - aiTake)
+    setSticks(next)
+    if (next === 0) {
+      setOver(true)
+      setMessage(`La IA retiró ${aiTake} y ganó la partida.`)
+    } else
+      setMessage(`La IA retiró ${aiTake}. Quedan ${next} palos; es tu turno.`)
+  }
+  const reset = () => {
+    setSticks(20)
+    setOver(false)
+    setMessage("Tu turno: retira entre 1 y 3 palos.")
+  }
+  return (
+    <div className="game-panel">
+      <div className="game-top">
+        <div>
+          <span className="game-label">ESTADO ACTUAL</span>
+          <strong>{sticks} palos</strong>
         </div>
+        <button className="icon-button" onClick={reset} aria-label="Reiniciar">
+          <Icon name="reset" />
+        </button>
       </div>
-      <div className="phone relative z-10 mx-auto w-[270px] rounded-[2.9rem] border-[7px] border-[#19342A] bg-white p-2 shadow-[0_28px_70px_rgba(24,65,48,.22)] sm:w-[300px]">
-        <div className="absolute left-1/2 top-2 z-20 h-5 w-24 -translate-x-1/2 rounded-full bg-[#19342A]" />
-        <div className="overflow-hidden rounded-[2.25rem] bg-[#F5F7F3]">
-          <div className="flex items-center justify-between bg-white px-5 pb-3 pt-8">
-            <div>
-              <span className="text-[9px] font-semibold uppercase tracking-widest text-[#819188]">
-                Buenos días
-              </span>
-              <h3 className="text-base font-extrabold text-[#19342A]">
-                Encuentra y rescata
-              </h3>
-            </div>
-            <span className="grid size-9 place-items-center rounded-full bg-[#E6F7ED] text-[#168C4A]">
-              <Icon name="leaf" className="size-4" />
-            </span>
-          </div>
-          <div className="relative h-[310px] overflow-hidden bg-[#E8EFE8]">
-            <svg
-              className="absolute inset-0 h-full w-full"
-              viewBox="0 0 300 310"
-              fill="none"
-            >
-              <path
-                d="M-20 68C65 85 86 2 170 28s76 81 159 58M-20 239c71-29 86 28 147-7s109-12 194 7"
-                stroke="#D4DED5"
-                strokeWidth="22"
-              />
-              <path
-                d="M-20 68C65 85 86 2 170 28s76 81 159 58M-20 239c71-29 86 28 147-7s109-12 194 7"
-                stroke="white"
-                strokeWidth="15"
-              />
-              <path
-                d="M67-10c-11 51 30 79 13 129s-38 85-13 201M236-10c-30 43-7 84-25 125s-15 115 7 195"
-                stroke="white"
-                strokeWidth="12"
-              />
-              <path
-                d="M74 233c8-50 34-76 73-82 43-7 69-37 76-83"
-                stroke="#2ECC71"
-                strokeWidth="5"
-                strokeLinecap="round"
-                strokeDasharray="7 7"
-              />
-              {[
-                ["74", "230"],
-                ["146", "151"],
-                ["222", "70"],
-              ].map(([x, y], i) => (
-                <g key={i} transform={`translate(${x} ${y})`}>
-                  <path
-                    d="M0 0c-12 0-20 9-20 19 0 14 20 31 20 31s20-17 20-31C20 9 12 0 0 0Z"
-                    fill={i === 1 ? "#E67E22" : "#2ECC71"}
-                  />
-                  <circle cy="18" r="7" fill="white" />
-                </g>
-              ))}
-            </svg>
-            <div className="absolute left-4 top-4 right-4 flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 shadow-md">
-              <Icon name="map" className="size-4 text-[#1A9D57]" />
-              <span className="text-[11px] font-semibold text-[#74817B]">
-                Buscar donaciones cercanas...
-              </span>
-            </div>
-            <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-white p-3 shadow-lg">
-              <div className="flex items-center gap-3">
-                <span className="grid size-10 place-items-center rounded-xl bg-[#FFF0DF] text-[#E67E22]">
-                  <Icon name="store" className="size-5" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-extrabold text-[#19342A]">
-                    Panadería La Esperanza
-                  </p>
-                  <p className="text-[9px] font-semibold text-[#82908B]">
-                    8.2 kg · a 1.4 km
-                  </p>
-                </div>
-                <span className="rounded-full bg-[#2ECC71] px-2 py-1 text-[8px] font-extrabold uppercase text-white">
-                  Disponible
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex justify-around bg-white px-4 py-3 text-[#97A39D]">
-            <span className="text-[#1A9D57]">
-              <Icon name="map" className="size-5" />
-            </span>
-            <Icon name="food" className="size-5" />
-            <Icon name="people" className="size-5" />
-          </div>
+      <div className="sticks" aria-label={`${sticks} palos restantes`}>
+        {Array.from({ length: sticks }).map((_, i) => (
+          <span key={i} />
+        ))}
+      </div>
+      <p className="status-message">{message}</p>
+      <div className="game-actions">
+        {[1, 2, 3].map((n) => (
+          <button key={n} onClick={() => take(n)} disabled={over || n > sticks}>
+            Retirar {n}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const wins = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+]
+function winner(board: string[]) {
+  for (const [a, b, c] of wins)
+    if (board[a] && board[a] === board[b] && board[a] === board[c])
+      return board[a]
+  return board.every(Boolean) ? "draw" : null
+}
+function mini(
+  board: string[],
+  max: boolean,
+  alpha: number,
+  beta: number,
+): number {
+  const end = winner(board)
+  if (end === "O") return 10
+  if (end === "X") return -10
+  if (end === "draw") return 0
+  if (max) {
+    let best = -Infinity
+    board.forEach((v, i) => {
+      if (!v) {
+        board[i] = "O"
+        best = Math.max(best, mini(board, false, alpha, beta))
+        board[i] = ""
+        alpha = Math.max(alpha, best)
+      }
+    })
+    return best
+  }
+  let best = Infinity
+  board.forEach((v, i) => {
+    if (!v) {
+      board[i] = "X"
+      best = Math.min(best, mini(board, true, alpha, beta))
+      board[i] = ""
+      beta = Math.min(beta, best)
+    }
+  })
+  return best
+}
+function TicTacToe() {
+  const [board, setBoard] = useState(Array(9).fill(""))
+  const result = winner(board)
+  const play = (index: number) => {
+    if (board[index] || result) return
+    const next = [...board]
+    next[index] = "X"
+    if (!winner(next)) {
+      let score = -Infinity,
+        move = -1
+      next.forEach((v, i) => {
+        if (!v) {
+          next[i] = "O"
+          const s = mini(next, false, -Infinity, Infinity)
+          next[i] = ""
+          if (s > score) {
+            score = s
+            move = i
+          }
+        }
+      })
+      if (move >= 0) next[move] = "O"
+    }
+    setBoard(next)
+  }
+  const reset = () => setBoard(Array(9).fill(""))
+  return (
+    <div className="game-panel">
+      <div className="game-top">
+        <div>
+          <span className="game-label">TÚ: X · IA: O</span>
+          <strong>
+            {result
+              ? result === "draw"
+                ? "Empate estratégico"
+                : result === "X"
+                  ? "Ganaste"
+                  : "Victoria de la IA"
+              : "Tu turno"}
+          </strong>
         </div>
+        <button className="icon-button" onClick={reset} aria-label="Reiniciar">
+          <Icon name="reset" />
+        </button>
       </div>
-      <div className="absolute bottom-16 right-0 z-20 hidden rounded-2xl bg-[#19342A] p-4 text-white shadow-xl sm:block">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-[#9FDAB9]">
-          Ruta optimizada
-        </p>
-        <p className="mt-1 text-sm font-extrabold">12 min · 3 paradas</p>
+      <div className="tic-board">
+        {board.map((cell, i) => (
+          <button
+            key={i}
+            onClick={() => play(i)}
+            disabled={Boolean(cell) || Boolean(result)}
+            className={cell === "O" ? "ai" : ""}
+          >
+            {cell}
+          </button>
+        ))}
       </div>
-      <div className="absolute -right-5 top-6 size-24 rounded-full border border-[#B9E7CD]" />
-      <div className="absolute bottom-5 left-3 size-14 rounded-full bg-[#F4C795]/40" />
+      <p className="status-message">
+        El agente explora jugadas posibles y descarta ramas subóptimas.
+      </p>
     </div>
   )
 }
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activePost, setActivePost] = useState(0)
-
-  const nav = [
-    ["Problemática", "#problematica"],
-    ["Plan de trabajo", "#plan"],
-    ["Reflexión", "#reflexion"],
-  ]
+  const [codeTab, setCodeTab] = useState<"sticks" | "tic">("sticks")
+  const [activeQuestion, setActiveQuestion] = useState(0)
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    setMenuOpen(false)
+  }
+  const progress = useMemo(() => "8 módulos · 30 min de lectura", [])
 
   return (
-    <div className="min-h-screen bg-[#FBFCF8] text-[#243D34]">
-      <header className="sticky top-0 z-50 border-b border-[#DDE8E1] bg-[#FBFCF8]/95 backdrop-blur">
-        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 lg:px-8">
-          <a
-            href="#"
-            className="flex items-center gap-3"
-            aria-label="Rescate Alimentario, inicio"
-          >
-            <span className="grid size-10 place-items-center rounded-xl bg-[#2ECC71] text-white">
-              <Icon name="leaf" />
-            </span>
-            <span className="leading-tight">
-              <strong className="block text-sm font-extrabold tracking-tight text-[#19342A]">
-                RESCATE ALIMENTARIO
-              </strong>
-              <span className="text-[11px] font-bold uppercase tracking-[.18em] text-[#E67E22]">
-                Conexión solidaria
-              </span>
-            </span>
-          </a>
-          <nav
-            className="hidden items-center gap-8 md:flex"
-            aria-label="Navegación principal"
-          >
-            {nav.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                className="text-sm font-bold text-[#50665D] transition hover:text-[#168C4A]"
-              >
-                {label}
-              </a>
-            ))}
-            <a
-              href="#plan"
-              className="rounded-full bg-[#19342A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#2B5746]"
-            >
-              Semana 2 <span className="ml-2 text-[#6EE29D]">→</span>
-            </a>
-          </nav>
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="grid size-11 place-items-center rounded-xl border border-[#D8E4DC] md:hidden"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-          >
-            <Icon name={menuOpen ? "x" : "menu"} />
-          </button>
+    <div className="app-shell">
+      <header className="mobile-header">
+        <div className="brand-mark">
+          <Icon name="brain" />
         </div>
-        {menuOpen && (
-          <nav className="border-t border-[#DDE8E1] bg-white px-5 py-4 md:hidden">
-            {nav.map(([label, href]) => (
-              <a
-                key={href}
-                href={href}
-                onClick={() => setMenuOpen(false)}
-                className="block border-b border-[#EDF2EE] py-3 font-bold"
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-        )}
+        <span>IA · CARTILLA 01</span>
+        <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menú">
+          <Icon name="menu" />
+        </button>
       </header>
+      <aside className={menuOpen ? "sidebar open" : "sidebar"}>
+        <div className="brand">
+          <div className="brand-mark">
+            <Icon name="brain" />
+          </div>
+          <div>
+            <strong>LAB. INTELIGENTE</strong>
+            <span>Cartilla digital 01</span>
+          </div>
+        </div>
+        <nav>
+          <span className="nav-label">CONTENIDO</span>
+          {sections.map(([id, label, num]) => (
+            <button key={id} onClick={() => scrollTo(id)}>
+              <span>{num}</span>
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div className="sidebar-progress">
+          <span>PROGRESO SUGERIDO</span>
+          <div>
+            <i />
+          </div>
+          <small>{progress}</small>
+        </div>
+        <div className="institution">
+          <strong>UNIMINUTO</strong>
+          <span>Ingeniería de Software</span>
+        </div>
+      </aside>
 
       <main>
-        <section className="relative overflow-hidden">
-          <div className="hero-grid absolute inset-0 opacity-50" />
-          <div className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
+        <section id="portada" className="hero">
+          <div className="hero-grid" />
+          <div className="hero-copy">
+            <span className="hero-kicker">
+              CARTILLA DIGITAL · INTELIGENCIA ARTIFICIAL
+            </span>
+            <h1>
+              Inferencias, Heurísticas y <em>Funciones de Evaluación</em> en
+              Teoría de Juegos
+            </h1>
+            <p>
+              Análisis de decisiones e inferencia de patrones en agentes
+              inteligentes.
+            </p>
+            <button
+              className="primary-button"
+              onClick={() => scrollTo("introduccion")}
+            >
+              Comenzar lectura <Icon name="arrow" />
+            </button>
+          </div>
+          <div
+            className="hero-visual"
+            aria-label="Árbol abstracto de decisiones"
+          >
+            <div className="orbit one" />
+            <div className="orbit two" />
+            <div className="chess">♞</div>
+            {["MAX", "α", "β", "MIN", "∞"].map((x, i) => (
+              <span key={x} className={`node n${i + 1}`}>
+                {x}
+              </span>
+            ))}
+            <svg viewBox="0 0 480 420">
+              <path d="M240 210 110 95M240 210 365 95M240 210 100 325M240 210 378 325M110 95 52 42M110 95 170 38M365 95 430 40M100 325 34 380M378 325 445 380" />
+            </svg>
+          </div>
+          <div className="hero-meta">
+            <span>EDICIÓN ACADÉMICA</span>
+            <span>2026</span>
+          </div>
+        </section>
+
+        <section className="institutional">
+          <div className="institutional-title">
+            <span>UNIMINUTO</span>
+            <strong>
+              Corporación Universitaria
+              <br />
+              Minuto de Dios
+            </strong>
+          </div>
+          <div className="data-grid">
             <div>
-              <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#C5E8D3] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#168C4A]">
-                <span className="size-2 rounded-full bg-[#2ECC71]" /> Práctica
-                en responsabilidad social
-              </div>
-              <h1 className="max-w-3xl font-display text-[2.9rem] font-bold leading-[1.02] tracking-[-.045em] text-[#19342A] sm:text-6xl lg:text-[4.7rem]">
-                Humanidades Digitales:{" "}
-                <span className="text-[#168C4A]">innovación social</span> contra
-                el desperdicio
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#62756D]">
-                Una plataforma digital para conectar en tiempo real comercios
-                locales con albergues y fundaciones comunitarias.
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#plan"
-                  className="group flex items-center justify-center gap-3 rounded-full bg-[#E67E22] px-6 py-4 text-sm font-extrabold text-white shadow-[0_10px_25px_rgba(230,126,34,.2)] transition hover:-translate-y-0.5 hover:bg-[#D66E13]"
-                >
-                  Explorar plan de trabajo{" "}
-                  <Icon
-                    name="arrow"
-                    className="size-4 transition group-hover:translate-x-1"
-                  />
-                </a>
-                <a
-                  href="#prototipo"
-                  className="flex items-center justify-center gap-3 rounded-full border border-[#C8D7CE] bg-white px-6 py-4 text-sm font-extrabold text-[#19342A] transition hover:border-[#2ECC71]"
-                >
-                  <Icon name="map" className="size-4 text-[#168C4A]" /> Ver
-                  prototipo de la app
-                </a>
-              </div>
-              <div className="mt-11 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#DCE7E0] pt-6">
-                <div>
-                  <strong className="block text-xl font-extrabold text-[#19342A]">
-                    Bogotá D.C.
-                  </strong>
-                  <span className="text-xs font-semibold text-[#7B8B84]">
-                    Territorio de impacto
-                  </span>
-                </div>
-                <div>
-                  <strong className="block text-xl font-extrabold text-[#19342A]">
-                    ODS 2 · 12
-                  </strong>
-                  <span className="text-xs font-semibold text-[#7B8B84]">
-                    Hambre cero y consumo responsable
-                  </span>
-                </div>
-              </div>
+              <span>ESTUDIANTE</span>
+              <strong>Santiago Steven López Sanabria</strong>
             </div>
-            <div id="prototipo">
-              <AppMockup />
+            <div>
+              <span>PROGRAMA</span>
+              <strong>Ingeniería de Software</strong>
+            </div>
+            <div>
+              <span>ASIGNATURA</span>
+              <strong>Inteligencia Artificial y Sistemas Inteligentes</strong>
+            </div>
+            <div>
+              <span>FECHA DE ENTREGA</span>
+              <strong>05 · 10 · 2026</strong>
             </div>
           </div>
         </section>
 
-        <section
-          id="problematica"
-          className="scroll-mt-20 bg-[#19342A] py-24 text-white lg:py-32"
-        >
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="grid gap-8 border-b border-white/15 pb-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
-              <div>
-                <span className="eyebrow text-[#68DB98]">
-                  Entrada 01 del blog
-                </span>
-                <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-                  Comprender el problema es el primer rescate.
-                </h2>
+        <section className="toc">
+          <SectionTitle
+            eyebrow="MAPA DE LECTURA"
+            title="Tabla de contenido"
+            intro="Una ruta progresiva desde los fundamentos hasta la experimentación."
+          />
+          <div className="toc-list">
+            {sections.slice(1).map(([id, label, num]) => (
+              <button key={id} onClick={() => scrollTo(id)}>
+                <span>{num}</span>
+                <strong>{label}</strong>
+                <Icon name="arrow" />
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section id="introduccion" className="light-section">
+          <SectionTitle
+            eyebrow="01 · INTRODUCCIÓN"
+            title="Pensar antes de mover"
+            intro="Una guía para comprender cómo los agentes inteligentes convierten espacios de decisión inmensos en acciones racionales y medibles."
+          />
+          <div className="intro-grid">
+            {[
+              [
+                "Propósito",
+                "Conectar la teoría con la práctica: entender, comparar y experimentar con heurísticas que anticipan el valor de una decisión sin recorrer por completo el espacio de estados.",
+                "01",
+              ],
+              [
+                "Público objetivo",
+                "Estudiantes de ingeniería, desarrollo de software e IA que ya conocen programación básica y buscan una lectura aplicada de los algoritmos adversariales.",
+                "02",
+              ],
+              [
+                "Contenido",
+                "Fundamentos, comparativa algorítmica, análisis de complejidad, gráficas de rendimiento, código Python y simuladores interactivos.",
+                "03",
+              ],
+              [
+                "Importancia",
+                "La toma automatizada exige decidir con tiempo y cómputo limitados. Una buena evaluación transforma incertidumbre en acción estratégica justificable.",
+                "04",
+              ],
+            ].map(([t, d, n]) => (
+              <article key={t}>
+                <span className="card-number">{n}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </article>
+            ))}
+          </div>
+          <blockquote>
+            “Una heurística no promete certeza; ofrece una dirección informada
+            cuando calcularlo todo es imposible.”
+          </blockquote>
+        </section>
+
+        <section id="fundamentos" className="dark-section">
+          <SectionTitle
+            eyebrow="02 · FUNDAMENTOS TEÓRICOS"
+            title="De la intuición a la decisión computable"
+            intro="Cuatro lentes complementarios para diseñar agentes que razonan bajo competencia, profundidad e incertidumbre."
+          />
+          <div className="theory-grid">
+            {[
+              [
+                "Heurísticas y evaluación",
+                "Una heurística h(s) estima la calidad futura de un estado s cuando resolverlo de forma exacta es inviable. En problemas NP-Hard reduce búsqueda al priorizar alternativas prometedoras.",
+                "h(s) ≈ utilidad futura",
+                "brain",
+              ],
+              [
+                "Inferencia de patrones",
+                "El agente identifica regularidades en secuencias de jugadas, frecuencia de acciones y respuestas contextuales. Esa evidencia alimenta modelos tácticos y estratégicos.",
+                "P(a | historial, estado)",
+                "chart",
+              ],
+              [
+                "Teoría de juegos",
+                "En suma cero, la ganancia de un agente equivale a la pérdida del rival. Con información perfecta se observa todo el estado; con información imperfecta se razona sobre creencias.",
+                "U₁(s) = −U₂(s)",
+                "book",
+              ],
+              [
+                "Selección algorítmica",
+                "La elección depende de ramificación, profundidad, aleatoriedad y datos disponibles. El presupuesto computacional delimita la solución.",
+                "calidad / costo / tiempo",
+                "code",
+              ],
+            ].map(([t, d, f, ic]) => (
+              <article key={t}>
+                <div className="theory-icon">
+                  <Icon name={ic as IconName} />
+                </div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+                <code>{f}</code>
+              </article>
+            ))}
+          </div>
+          <div className="comparison">
+            <div className="comparison-head">
+              <span>ALGORITMO</span>
+              <span>IDEAL CUANDO...</span>
+              <span>COMPLEJIDAD / RASGO</span>
+            </div>
+            {[
+              [
+                "Minimax",
+                "Árboles pequeños, deterministas y de información perfecta.",
+                "O(bᵐ) · resultado óptimo",
+              ],
+              [
+                "Alfa–Beta",
+                "Existe buen ordenamiento de jugadas y se necesita profundidad.",
+                "O(bᵐᐟ²) en el mejor caso",
+              ],
+              [
+                "MCTS",
+                "El espacio es enorme y una simulación resulta barata.",
+                "Anytime · exploración estadística",
+              ],
+              [
+                "RL / Q-Learning",
+                "Hay interacción repetida, recompensa y datos de experiencia.",
+                "Aprende una política π(a|s)",
+              ],
+            ].map((r) => (
+              <div className="comparison-row" key={r[0]}>
+                <strong>{r[0]}</strong>
+                <span>{r[1]}</span>
+                <code>{r[2]}</code>
               </div>
-              <p className="max-w-2xl text-base leading-7 text-[#B8CBC2] lg:justify-self-end">
-                El desperdicio y la inseguridad alimentaria no son realidades
-                aisladas: conviven en la misma ciudad, separadas por barreras de
-                información, logística y coordinación.
+            ))}
+          </div>
+        </section>
+
+        <section id="laboratorio" className="light-section">
+          <SectionTitle
+            eyebrow="03 · LABORATORIO DE RENDIMIENTO"
+            title="Medir para decidir"
+            intro="Datos ilustrativos del crecimiento del árbol muestran por qué podar no es un detalle: es la diferencia entre responder a tiempo o no responder."
+          />
+          <div className="charts-grid">
+            <article className="chart-card">
+              <div className="chart-title">
+                <div>
+                  <span>GRÁFICA 01</span>
+                  <h3>Estados evaluados</h3>
+                </div>
+                <span className="metric">
+                  −91%<small>nodos</small>
+                </span>
+              </div>
+              <MetricChart />
+              <p>
+                Con factor de ramificación <b>b</b> y profundidad <b>m</b>,
+                Minimax inspecciona hasta bᵐ estados. Un ordenamiento favorable
+                permite a Alfa–Beta aproximarse a bᵐᐟ².
               </p>
-            </div>
-            <div className="mt-10 grid gap-5 lg:grid-cols-2">
-              <article className="group rounded-[2rem] border border-white/10 bg-[#24483A] p-7 transition hover:-translate-y-1 hover:border-[#51D087]/50 sm:p-9">
-                <div className="flex items-start justify-between">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[#2ECC71] text-[#19342A]">
-                    <Icon name="store" className="size-7" />
-                  </span>
-                  <span className="font-display text-5xl text-white/10">
-                    01
-                  </span>
+            </article>
+            <article className="chart-card">
+              <div className="chart-title">
+                <div>
+                  <span>GRÁFICA 02</span>
+                  <h3>Tiempo por turno</h3>
                 </div>
-                <p className="mt-10 text-xs font-extrabold uppercase tracking-[.18em] text-[#68DB98]">
-                  Problemática ambiental
-                </p>
-                <h3 className="mt-3 text-2xl font-extrabold leading-snug">
-                  Desperdicio comercial y saturación del Relleno Sanitario Doña
-                  Juana.
-                </h3>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {[
-                    "Emisión de CH₄",
-                    "Huella hídrica",
-                    "Descarte preventivo",
-                    "Impacto ambiental",
-                  ].map((x) => (
-                    <span
-                      key={x}
-                      className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-[#D4E1DB]"
-                    >
-                      {x}
-                    </span>
-                  ))}
-                </div>
-              </article>
-              <article className="group rounded-[2rem] border border-white/10 bg-[#E67E22] p-7 text-white transition hover:-translate-y-1 sm:p-9">
-                <div className="flex items-start justify-between">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-white/20 text-white">
-                    <Icon name="people" className="size-7" />
-                  </span>
-                  <span className="font-display text-5xl text-white/20">
-                    02
-                  </span>
-                </div>
-                <p className="mt-10 text-xs font-extrabold uppercase tracking-[.18em] text-[#FFE0C1]">
-                  Problemática social
-                </p>
-                <h3 className="mt-3 text-2xl font-extrabold leading-snug">
-                  Inseguridad alimentaria en albergues, geriátricos y
-                  fundaciones vulnerables.
-                </h3>
-                <div className="mt-7 flex flex-wrap gap-2">
-                  {[
-                    "Pobreza urbana",
-                    "Barreras logísticas",
-                    "Proximidad",
-                    "Vulnerabilidad social",
-                  ].map((x) => (
-                    <span
-                      key={x}
-                      className="rounded-full border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold"
-                    >
-                      {x}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            </div>
-            <div className="mt-5 grid gap-5 sm:grid-cols-3">
-              {[
-                [
-                  "700+",
-                  "palabras de análisis local, nacional y latinoamericano",
-                ],
-                ["3 escalas", "una lectura territorial conectada"],
-                ["1 propósito", "convertir excedentes en oportunidades"],
-              ].map(([value, label]) => (
-                <div
-                  key={value}
-                  className="rounded-2xl border border-white/10 p-6"
+                <span className="metric">
+                  4.7×<small>más rápido</small>
+                </span>
+              </div>
+              <TimeChart />
+              <p>
+                El tiempo crece con los palos y estados legales restantes. La poda
+                reduce trabajo redundante de forma notable.
+              </p>
+            </article>
+          </div>
+          <div className="formula-banner">
+            <span>COMPLEJIDAD</span>
+            <strong>
+              O(b<sup>m</sup>)
+            </strong>
+            <Icon name="arrow" size={26} />
+            <strong>
+              O(b<sup>m/2</sup>)
+            </strong>
+            <p>
+              La poda no altera la decisión óptima: evita explorar ramas que ya
+              no pueden cambiarla.
+            </p>
+          </div>
+        </section>
+
+        <section id="codigo" className="code-section">
+          <SectionTitle
+            eyebrow="04 · IDE INTERACTIVO"
+            title="Del algoritmo al movimiento"
+            intro="Lee la implementación y comprueba su estrategia en un entorno seguro. Cambia de experimento sin perder el contexto."
+          />
+          <div className="ide">
+            <div className="ide-toolbar">
+              <div className="window-dots">
+                <i />
+                <i />
+                <i />
+              </div>
+              <div className="tabs">
+                <button
+                  className={codeTab === "sticks" ? "active" : ""}
+                  onClick={() => setCodeTab("sticks")}
                 >
-                  <strong className="font-display text-3xl text-[#68DB98]">
-                    {value}
-                  </strong>
-                  <p className="mt-2 text-sm leading-6 text-[#AFC3BA]">
-                    {label}
-                  </p>
+                  matchstick.py
+                </button>
+                <button
+                  className={codeTab === "tic" ? "active" : ""}
+                  onClick={() => setCodeTab("tic")}
+                >
+                  tictactoe.py
+                </button>
+              </div>
+              <span>Python 3.12</span>
+            </div>
+            <div className="ide-body">
+              <div className="editor">
+                <div className="file-path">
+                  experimentos /{" "}
+                  {codeTab === "sticks" ? "matchstick.py" : "tictactoe.py"}
                 </div>
+                <CodeBlock code={codeTab === "sticks" ? matchCode : ticCode} />
+              </div>
+              <div className="preview">
+                <div className="preview-head">
+                  <span>
+                    <i /> SIMULACIÓN EN VIVO
+                  </span>
+                  <button>
+                    <Icon name="play" size={15} /> Ejecutado
+                  </button>
+                </div>
+                {codeTab === "sticks" ? <MatchstickGame /> : <TicTacToe />}
+              </div>
+            </div>
+            <div className="ide-footer">
+              <span>✓ Sin errores</span>
+              <span>UTF-8 · LF · Python</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="preguntas" className="light-section">
+          <SectionTitle
+            eyebrow="05 · ANÁLISIS REFLEXIVO"
+            title="Preguntas que abren el árbol"
+            intro="Selecciona una pregunta para explorar una respuesta académica fundamentada."
+          />
+          <div className="qa-layout">
+            <div className="question-list">
+              {[
+                "¿Cómo se infieren los patrones de comportamiento de un agente de IA?",
+                "¿Qué rol cumple la función heurística en esas inferencias?",
+                "¿Cómo se infieren decisiones mediante teoría de juegos?",
+                "¿Ventajas y límites frente al aprendizaje por refuerzo?",
+              ].map((q, i) => (
+                <button
+                  key={q}
+                  className={activeQuestion === i ? "active" : ""}
+                  onClick={() => setActiveQuestion(i)}
+                >
+                  <span>0{i + 1}</span>
+                  {q}
+                  <Icon name="arrow" />
+                </button>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section id="plan" className="scroll-mt-16 py-24 lg:py-32">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div>
-                <span className="eyebrow text-[#E67E22]">
-                  Entrada 02 del blog
-                </span>
-                <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight tracking-tight text-[#19342A] sm:text-5xl">
-                  Un plan para mover ideas y alimentos.
-                </h2>
-              </div>
-              <p className="max-w-sm text-sm leading-6 text-[#6C7E76]">
-                Estrategia de comunicación, conversación experta y validación
-                comunitaria.
-              </p>
-            </div>
-
-            <div className="mt-14 overflow-hidden rounded-[2rem] border border-[#D8E5DD] bg-white">
-              <div className="flex flex-col justify-between gap-4 border-b border-[#E1EAE4] p-6 sm:flex-row sm:items-center sm:p-8">
-                <div>
-                  <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#168C4A]">
-                    Fanpage · Calendario editorial
-                  </p>
-                  <h3 className="mt-2 text-2xl font-extrabold text-[#19342A]">
-                    6 publicaciones para activar la conversación
-                  </h3>
-                </div>
-                <span className="w-fit rounded-full bg-[#E8F7EE] px-4 py-2 text-xs font-extrabold text-[#168C4A]">
-                  Plan de 3 semanas
-                </span>
-              </div>
-              <div className="grid md:grid-cols-[.95fr_1.05fr]">
-                <div
-                  className={`${posts[activePost].color} relative min-h-[390px] overflow-hidden p-8 sm:p-10`}
-                >
-                  <span className="absolute right-5 top-2 font-display text-[9rem] leading-none text-[#19342A]/5">
-                    {posts[activePost].no}
-                  </span>
-                  <div className="relative flex h-full flex-col justify-between">
-                    <span className="grid size-16 place-items-center rounded-2xl bg-white/80 text-[#19342A] shadow-sm">
-                      <Icon name={posts[activePost].icon} className="size-8" />
-                    </span>
-                    <div>
-                      <span className="rounded-full bg-white/75 px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#4D665C]">
-                        {posts[activePost].type}
-                      </span>
-                      <h4 className="mt-5 max-w-md font-display text-4xl leading-tight text-[#19342A]">
-                        {posts[activePost].title}
-                      </h4>
-                      <p className="mt-4 max-w-md text-sm leading-6 text-[#536A60]">
-                        Contenido educativo que traduce el impacto social y
-                        ambiental en acciones cotidianas, cercanas y posibles.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="divide-y divide-[#E8EEE9]">
-                  {posts.map((post, i) => (
-                    <button
-                      key={post.no}
-                      onClick={() => setActivePost(i)}
-                      className={`flex w-full items-center gap-4 px-6 py-4 text-left transition sm:px-8 ${
-                        i === activePost ? "bg-[#F5FAF6]" : "hover:bg-[#FAFCFA]"
-                      }`}
-                      aria-pressed={i === activePost}
-                    >
-                      <span
-                        className={`text-xs font-extrabold ${
-                          i === activePost ? "text-[#E67E22]" : "text-[#A0ADA7]"
-                        }`}
-                      >
-                        {post.no}
-                      </span>
-                      <span className="flex-1">
-                        <strong className="block text-sm text-[#19342A]">
-                          {post.title}
-                        </strong>
-                        <span className="mt-1 block text-[11px] font-bold text-[#809089]">
-                          {post.type}
-                        </span>
-                      </span>
-                      <Icon
-                        name="chevron"
-                        className={`size-4 ${
-                          i === activePost ? "text-[#168C4A]" : "text-[#B2BDB8]"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-7 lg:grid-cols-2">
-              <article className="rounded-[2rem] bg-[#EAF6EE] p-7 sm:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl bg-[#2ECC71] text-white">
-                    <Icon name="calendar" />
-                  </span>
-                  <span className="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#168C4A]">
-                    Evento online
-                  </span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">
-                  Tecnologías para la reducción del desperdicio alimentario y la
-                  economía solidaria
-                </h3>
-                <div className="mt-5 flex flex-wrap gap-4 text-xs font-bold text-[#667A70]">
-                  <span className="flex items-center gap-2">
-                    <Icon name="calendar" className="size-4 text-[#168C4A]" />{" "}
-                    17 de mayo, 2025
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Icon name="clock" className="size-4 text-[#168C4A]" /> 60
-                    minutos
-                  </span>
-                </div>
-                <ol className="mt-8 grid grid-cols-3 border-t border-[#CDE3D5] pt-6">
-                  {[
-                    ["01", "Inicio", "10 min"],
-                    ["02", "Desarrollo", "40 min"],
-                    ["03", "Cierre", "10 min"],
-                  ].map(([n, t, d]) => (
-                    <li key={n}>
-                      <span className="text-[10px] font-extrabold text-[#168C4A]">
-                        {n}
-                      </span>
-                      <strong className="mt-1 block text-sm text-[#19342A]">
-                        {t}
-                      </strong>
-                      <span className="text-xs text-[#71827A]">{d}</span>
-                    </li>
-                  ))}
-                </ol>
-              </article>
-              <article className="rounded-[2rem] bg-[#FFF1E3] p-7 sm:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl bg-[#E67E22] text-white">
-                    <Icon name="people" />
-                  </span>
-                  <span className="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#C8640D]">
-                    Voz experta
-                  </span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold text-[#19342A]">
-                  Entrevista: logística de rescate con enfoque comunitario
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-[#6D766C]">
-                  Líder social con experiencia articulando comercios, bancos de
-                  alimentos y organizaciones territoriales.
-                </p>
-                <div className="mt-6 rounded-2xl bg-white/70 p-5">
-                  <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#C8640D]">
-                    3 preguntas clave
-                  </p>
-                  <ul className="mt-3 space-y-2 text-xs font-bold text-[#4E6259]">
-                    <li>¿Dónde se rompe hoy la cadena de donación?</li>
-                    <li>¿Cómo construimos confianza entre actores?</li>
-                    <li>¿Qué tecnología necesita realmente el territorio?</li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="reflexion"
-          className="scroll-mt-20 px-5 py-12 lg:px-8 lg:py-20"
-        >
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#E67E22] px-7 py-16 text-white sm:px-14 lg:px-20 lg:py-24">
-            <Icon
-              name="quote"
-              className="absolute right-10 top-8 size-36 text-white/10"
-            />
-            <div className="relative max-w-4xl">
-              <span className="text-xs font-extrabold uppercase tracking-[.2em] text-[#FFE0C0]">
-                Reflexión personal · Responsabilidad social
+            <div className="answer-card">
+              <span className="answer-label">
+                RESPUESTA · 0{activeQuestion + 1}
               </span>
-              <blockquote className="mt-7 font-display text-3xl leading-[1.25] tracking-tight sm:text-4xl lg:text-5xl">
-                “Entendí que la tecnología no transforma por sí sola: transforma
-                cuando escucha, conecta y pone la dignidad humana en el centro.”
-              </blockquote>
-              <p className="mt-8 max-w-2xl text-base leading-7 text-[#FFF1E5]">
-                Como estudiante de Ingeniería de Software, este proyecto me
-                invita a diseñar con empatía. Cada decisión técnica también es
-                una decisión ética: puede acercar recursos, reconocer realidades
-                y fortalecer redes de cuidado.
+              <Icon name="question" size={34} />
+              <h3>
+                {
+                  [
+                    "Observar, modelar y contrastar",
+                    "Una estimación que orienta",
+                    "Anticipar la respuesta del rival",
+                    "Precisión experta vs. adaptación",
+                  ][activeQuestion]
+                }
+              </h3>
+              <p>
+                {
+                  [
+                    "Se recopilan trazas de interacción —estados, acciones, tiempos y resultados— y se buscan regularidades mediante estadística, modelos secuenciales o aprendizaje. La inferencia no consiste en «leer» al agente, sino en estimar una política: la probabilidad de que elija una acción dado un estado.",
+                    "La heurística convierte atributos relevantes del estado en una estimación de utilidad. Permite clasificar alternativas antes de conocer el desenlace, orientar la expansión del árbol y reconocer configuraciones asociadas con ventaja.",
+                    "La teoría de juegos representa jugadores, acciones, información y pagos. Minimax supone un rival racional y elige la acción cuyo peor resultado es el mejor posible.",
+                    "Las heurísticas son rápidas, explicables y aprovechan conocimiento experto sin requerir grandes volúmenes de experiencia. El aprendizaje por refuerzo se adapta y descubre políticas complejas, pero demanda datos y cómputo.",
+                  ][activeQuestion]
+                }
               </p>
-              <div className="mt-9 flex items-center gap-4">
-                <span className="grid size-12 place-items-center rounded-full bg-white font-display text-lg font-bold text-[#E67E22]">
-                  SL
+              <div className="answer-note">
+                <Icon name="check" />
+                <span>
+                  <b>Clave:</b> toda inferencia es una hipótesis que debe
+                  contrastarse con evidencia.
                 </span>
-                <div>
-                  <strong className="block">
-                    Santiago Steven López Sanabria
-                  </strong>
-                  <span className="text-xs font-semibold text-[#FFE0C0]">
-                    Ingeniería de Software · ID 1115785
-                  </span>
-                </div>
               </div>
             </div>
           </div>
+        </section>
+
+        <section id="ods" className="light-section">
+          <SectionTitle
+            eyebrow="06 · SOSTENIBILIDAD Y ODS"
+            title="Innovación digital y Objetivos de Desarrollo Sostenible"
+            intro="Análisis de articulación entre nuestra solución tecnológica de rescate alimentario y la Agenda 2030."
+          />
+          <div className="intro-grid">
+            <article>
+              <span className="card-number">ODS 2</span>
+              <h3>Hambre Cero</h3>
+              <p>La inseguridad alimentaria contrasta con el desperdicio diario de comida. Nuestra aplicación conecta comercios con albergues y comedores comunitarios para suministrar alimentos frescos a poblaciones vulnerables.</p>
+            </article>
+            <article>
+              <span className="card-number">ODS 12</span>
+              <h3>Producción y Consumos Responsables</h3>
+              <p>Promovemos la economía circular urbana permitiendo que los establecimientos comercialicen a bajo costo o donen excedentes próximos a vencer, reduciendo la merma en la cadena minorista.</p>
+            </article>
+            <article>
+              <span className="card-number">ODS 11</span>
+              <h3>Ciudades y Comunidades Sostenibles</h3>
+              <p>Al disminuir el volumen de residuos orgánicos destinados al Relleno Sanitario Doña Juana, aliviamos la presión sobre los servicios públicos de aseo y la gestión ambiental en Bogotá.</p>
+            </article>
+            <article>
+              <span className="card-number">ODS 13</span>
+              <h3>Acción por el Clima</h3>
+              <p>La descomposición de residuos orgánicos emite gas metano (CH4). Evitar que toneladas de alimentos aptos se desechen reduce de forma directa la huella de carbono colectiva.</p>
+            </article>
+          </div>
+          <blockquote>
+            “La ingeniería de software adquiere sentido ético cuando la tecnología se diseña para transformar positivamente la realidad social y ambiental del territorio.”
+          </blockquote>
+        </section>
+
+        <section id="conclusiones" className="conclusion-section">
+          <SectionTitle eyebrow="07 · CIERRE" title="Conclusiones" />
+          <div className="conclusion-grid">
+            <div className="big-conclusion">
+              <span className="quote-mark">“</span>
+              <p>
+                La experiencia confirma que una decisión inteligente no depende
+                solo de buscar más, sino de <em>evaluar mejor</em>.
+              </p>
+            </div>
+            <div className="conclusion-points">
+              <p>
+                En entornos deterministas, Minimax y Alfa–Beta ofrecen garantías
+                claras: la poda conserva la optimalidad y amplía el horizonte
+                alcanzable.
+              </p>
+              <p>
+                En escenarios estocásticos, una heurística debe incorporar
+                probabilidad, incertidumbre y costo del error.
+              </p>
+              <p>
+                La calidad del agente surge del equilibrio entre conocimiento,
+                evidencia, capacidad de cómputo y explicabilidad de sus
+                decisiones.
+              </p>
+            </div>
+          </div>
+          <div className="references">
+            <span>REFERENCIAS · APA 7.ª EDICIÓN</span>
+            <ol>
+              <li>
+                Arenas de Mesa, A., & Cecchini, S. (2022). Igualdad y protección social: Claves para un desarrollo inclusivo y sostenible. <i>El Trimestre Económico</i>, 89(353), 277–309.[cite: 8]
+              </li>
+              <li>
+                Jiménez Herrero, L. M. (2018). <i>Desarrollo sostenible: transición hacia la coevolución global</i> (pp. 20-29). Pirámide.[cite: 8]
+              </li>
+              <li>
+                Russell, S. J., & Norvig, P. (2021).{" "}
+                <i>Artificial intelligence: A modern approach</i> (4th ed.).
+                Pearson.
+              </li>
+              <li>
+                Organización de las Naciones Unidas [ONU]. (2015). <i>Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible</i>. Naciones Unidas.
+              </li>
+            </ol>
+          </div>
+          <footer>
+            <div className="brand-mark">
+              <Icon name="brain" />
+            </div>
+            <strong>FIN DE LA CARTILLA</strong>
+            <button onClick={() => scrollTo("portada")}>
+              Volver al inicio ↑
+            </button>
+          </footer>
         </section>
       </main>
-
-      <footer className="mt-16 bg-[#122C23] text-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_.8fr_.6fr] lg:px-8">
-          <div>
-            <a href="#" className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#2ECC71]">
-                <Icon name="leaf" />
-              </span>
-              <strong className="text-sm tracking-wide">
-                RESCATE ALIMENTARIO
-              </strong>
-            </a>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-[#9FB6AD]">
-              Humanidades digitales al servicio de una Bogotá más solidaria,
-              circular y consciente.
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#67D996]">
-              Afiliación
-            </p>
-            <p className="mt-4 text-sm font-bold">UNIMINUTO</p>
-            <p className="mt-1 text-sm text-[#9FB6AD]">
-              Práctica en Responsabilidad Social
-            </p>
-            <a
-              href="#"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-[#E67E22] underline-offset-4"
-            >
-              Referencias APA <Icon name="arrow" className="size-4" />
-            </a>
-          </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#67D996]">
-              Sigue la campaña
-            </p>
-            <div className="mt-4 flex gap-3">
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:border-[#2ECC71] hover:text-[#67D996]"
-              >
-                <Icon name="instagram" className="size-5" />
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:border-[#2ECC71] hover:text-[#67D996]"
-              >
-                <Icon name="linkedin" className="size-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[11px] font-semibold text-[#79948A] sm:flex-row sm:justify-between lg:px-8">
-            <span>© 2025 Rescate Alimentario: Conexión Solidaria</span>
-            <span>Proyecto académico · Semana 2</span>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }
