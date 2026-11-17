@@ -13,7 +13,7 @@ const sections = [
   ["conclusiones", "Conclusiones y referencias", "08"],
 ]
 
-function Icon({ name, size = 20 }: { name: IconName size?: number }) {
+function Icon({ name, size = 20 }: { name: IconName, size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
     book: (
       <>
@@ -922,10 +922,10 @@ export default function App() {
             <span>REFERENCIAS · APA 7.ª EDICIÓN</span>
             <ol>
               <li>
-                Arenas de Mesa, A., & Cecchini, S. (2022). Igualdad y protección social: Claves para un desarrollo inclusivo y sostenible. <i>El Trimestre Económico</i>, 89(353), 277–309.[cite: 8]
+                Arenas de Mesa, A., & Cecchini, S. (2022). Igualdad y protección social: Claves para un desarrollo inclusivo y sostenible. <i>El Trimestre Económico</i>, 89(353), 277–309[cite: 8].
               </li>
               <li>
-                Jiménez Herrero, L. M. (2018). <i>Desarrollo sostenible: transición hacia la coevolución global</i> (pp. 20-29). Pirámide.[cite: 8]
+                Jiménez Herrero, L. M. (2018). <i>Desarrollo sostenible: transición hacia la coevolución global</i> (pp. 20-29). Pirámide[cite: 8].
               </li>
               <li>
                 Russell, S. J., & Norvig, P. (2021).{" "}
