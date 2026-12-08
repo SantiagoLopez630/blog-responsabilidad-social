@@ -1,6 +1,21 @@
 import { useState } from "react"
 
-type IconName = "arrow" | "building" | "calendar" | "chevron" | "clock" | "food" | "instagram" | "leaf" | "linkedin" | "map" | "menu" | "people" | "quote" | "store" | "x"
+type IconName =
+  | "arrow"
+  | "building"
+  | "calendar"
+  | "chevron"
+  | "clock"
+  | "food"
+  | "instagram"
+  | "leaf"
+  | "linkedin"
+  | "map"
+  | "menu"
+  | "people"
+  | "quote"
+  | "store"
+  | "x"
 
 function Icon({
   name,
@@ -124,21 +139,21 @@ const posts = [
   },
   {
     no: "03",
-    title: "Tu comercio puede ser parte del cambio",
-    type: "Comerciantes",
+    title: "Corabastos y la voz del comercio",
+    type: "Trabajo en campo",
     color: "bg-[#E5EEF0]",
     icon: "store" as IconName,
   },
   {
     no: "04",
-    title: "Alianzas que alimentan comunidad",
-    type: "Albergues",
+    title: "Comedores, albergues y hogares geriátricos",
+    type: "Comuna 2 · Soacha",
     color: "bg-[#F5E9DC]",
     icon: "people" as IconName,
   },
   {
     no: "05",
-    title: "Cuando lo circular se vuelve cotidiano",
+    title: "Rescatar a tiempo evita riesgos y merma",
     type: "Economía circular",
     color: "bg-[#E9F2DB]",
     icon: "arrow" as IconName,
@@ -149,6 +164,45 @@ const posts = [
     type: "Lanzamiento beta",
     color: "bg-[#FDE8D6]",
     icon: "calendar" as IconName,
+  },
+]
+
+const odsItems = [
+  {
+    code: "02",
+    badge: "Hambre Cero",
+    badgeClass: "bg-[#EAF7EE] text-[#168C4A]",
+    numClass: "bg-[#E5F5E9] text-[#168C4A]",
+    title: "ODS 2 · Alimentos que llegan a quien los necesita",
+    description:
+      "Facilita la conexión oportuna de excedentes frescos y aptos para el consumo con albergues, comedores comunitarios y hogares geriátricos en el corredor entre Corabastos y la Comuna 2 de Soacha.",
+  },
+  {
+    code: "11",
+    badge: "Ciudades sostenibles",
+    badgeClass: "bg-[#E5EEF0] text-[#24483A]",
+    numClass: "bg-[#E5EEF0] text-[#19342A]",
+    title: "ODS 11 · Redes territoriales entre Bogotá y Soacha",
+    description:
+      "Fortalece vínculos comunitarios y rutas solidarias entre centrales de abasto, comercios y espacios de atención social para afrontar carencias alimentarias urbanas.",
+  },
+  {
+    code: "12",
+    badge: "Consumo responsable",
+    badgeClass: "bg-[#FFF3E7] text-[#C8640D]",
+    numClass: "bg-[#FFF0DF] text-[#D66E13]",
+    title: "ODS 12 · Economía circular y rescate a tiempo",
+    description:
+      "Reduce la pérdida de alimentos perecederos antes de que pasen a contenedores de residuos o a cadenas informales donde ya presentan deterioro.",
+  },
+  {
+    code: "13",
+    badge: "Acción por el clima",
+    badgeClass: "bg-[#E9F2DB] text-[#3E5E1B]",
+    numClass: "bg-[#E9F2DB] text-[#3E5E1B]",
+    title: "ODS 13 · Menos residuos orgánicos en disposición",
+    description:
+      "Disminuye el volumen de residuos orgánicos de alta rotación enviados a disposición final, contribuyendo a mitigar emisiones y presión ambiental.",
   },
 ]
 
@@ -201,7 +255,7 @@ function AppMockup() {
           <div className="flex items-center justify-between bg-white px-5 pb-3 pt-8">
             <div>
               <span className="text-[9px] font-semibold uppercase tracking-widest text-[#819188]">
-                Buenos días
+                Corabastos → Soacha
               </span>
               <h3 className="text-base font-extrabold text-[#19342A]">
                 Encuentra y rescata
@@ -256,7 +310,7 @@ function AppMockup() {
             <div className="absolute left-4 top-4 right-4 flex items-center gap-2 rounded-xl bg-white px-3 py-2.5 shadow-md">
               <Icon name="map" className="size-4 text-[#1A9D57]" />
               <span className="text-[11px] font-semibold text-[#74817B]">
-                Buscar donaciones cercanas...
+                Comedores y albergues · Comuna 2
               </span>
             </div>
             <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-white p-3 shadow-lg">
@@ -266,10 +320,10 @@ function AppMockup() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-extrabold text-[#19342A]">
-                    Panadería La Esperanza
+                    Fruver aliado · Corabastos
                   </p>
                   <p className="text-[9px] font-semibold text-[#82908B]">
-                    8.2 kg · a 1.4 km
+                    Frutas y verduras frescas · Ruta activa
                   </p>
                 </div>
                 <span className="rounded-full bg-[#2ECC71] px-2 py-1 text-[8px] font-extrabold uppercase text-white">
@@ -289,9 +343,9 @@ function AppMockup() {
       </div>
       <div className="absolute bottom-16 right-0 z-20 hidden rounded-2xl bg-[#19342A] p-4 text-white shadow-xl sm:block">
         <p className="text-[10px] font-bold uppercase tracking-widest text-[#9FDAB9]">
-          Ruta optimizada
+          Ruta solidaria
         </p>
-        <p className="mt-1 text-sm font-extrabold">12 min · 3 paradas</p>
+        <p className="mt-1 text-sm font-extrabold">Corabastos → Comuna 2</p>
       </div>
       <div className="absolute -right-5 top-6 size-24 rounded-full border border-[#B9E7CD]" />
       <div className="absolute bottom-5 left-3 size-14 rounded-full bg-[#F4C795]/40" />
@@ -301,8 +355,8 @@ function AppMockup() {
 
 const sections = [
   ["problematica", "Problemática", "01"],
-  ["plan", "Plan de trabajo", "02"],
-  ["ods", "ODS y Proyecto social", "07"],
+  ["plan", "Plan y campo", "02"],
+  ["ods", "ODS 2, 11, 12 y 13", "07"],
   ["reflexion", "Conclusiones", "08"],
 ]
 
@@ -347,10 +401,10 @@ export default function App() {
               </a>
             ))}
             <a
-              href="#plan"
+              href="#reflexion"
               className="rounded-full bg-[#19342A] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#2B5746]"
             >
-              Semana 2 <span className="ml-2 text-[#6EE29D]">→</span>
+              Entrega 4 <span className="ml-2 text-[#6EE29D]">→</span>
             </a>
           </nav>
           <button
@@ -384,24 +438,27 @@ export default function App() {
           <div className="relative mx-auto grid min-h-[760px] max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8 lg:py-24">
             <div>
               <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#C5E8D3] bg-white px-4 py-2 text-[11px] font-extrabold uppercase tracking-[.16em] text-[#168C4A]">
-                <span className="size-2 rounded-full bg-[#2ECC71]" /> Práctica
-                en responsabilidad social
+                <span className="size-2 rounded-full bg-[#2ECC71]" /> UNIMINUTO ·
+                Práctica en Responsabilidad Social
               </div>
               <h1 className="max-w-3xl font-display text-[2.9rem] font-bold leading-[1.02] tracking-[-.045em] text-[#19342A] sm:text-6xl lg:text-[4.7rem]">
-                Humanidades Digitales:{" "}
-                <span className="text-[#168C4A]">innovación social</span> contra
-                el desperdicio
+                Rescate Alimentario:{" "}
+                <span className="text-[#168C4A]">conexión solidaria</span> en el
+                territorio
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-relaxed text-[#62756D]">
-                Una plataforma digital para conectar en tiempo real comercios
-                locales con albergues y fundaciones comunitarias.
+                Consolidado final del proyecto de Humanidades Digitales que
+                conecta excedentes de alimentos aptos en{" "}
+                <strong>Corabastos (Bogotá)</strong> con albergues, comedores
+                comunitarios y hogares geriátricos de la{" "}
+                <strong>Comuna 2 de Soacha</strong> (@cerodesperdicio.app).
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="#plan"
                   className="group flex items-center justify-center gap-3 rounded-full bg-[#E67E22] px-6 py-4 text-sm font-extrabold text-white shadow-[0_10px_25px_rgba(230,126,34,.2)] transition hover:-translate-y-0.5 hover:bg-[#D66E13]"
                 >
-                  Explorar plan de trabajo{" "}
+                  Ver campo y estrategia{" "}
                   <Icon
                     name="arrow"
                     className="size-4 transition group-hover:translate-x-1"
@@ -418,18 +475,18 @@ export default function App() {
               <div className="mt-11 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#DCE7E0] pt-6">
                 <div>
                   <strong className="block text-xl font-extrabold text-[#19342A]">
-                    Bogotá D.C.
+                    Corabastos → Comuna 2
                   </strong>
                   <span className="text-xs font-semibold text-[#7B8B84]">
-                    Territorio de impacto
+                    Bogotá D. C. y Soacha
                   </span>
                 </div>
                 <div>
                   <strong className="block text-xl font-extrabold text-[#19342A]">
-                    ODS 2 · 12
+                    ODS 2 · 11 · 12 · 13
                   </strong>
                   <span className="text-xs font-semibold text-[#7B8B84]">
-                    Hambre cero y consumo responsable
+                    Seguridad alimentaria y economía circular
                   </span>
                 </div>
               </div>
@@ -448,16 +505,19 @@ export default function App() {
             <div className="grid gap-8 border-b border-white/15 pb-12 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
               <div>
                 <span className="eyebrow text-[#68DB98]">
-                  Entrada 01 del blog
+                  Diagnóstico territorial y de campo
                 </span>
                 <h2 className="mt-4 font-display text-4xl leading-tight tracking-tight sm:text-5xl">
-                  Comprender el problema es el primer rescate.
+                  Escuchar en campo revela la urgencia y la solidaridad.
                 </h2>
               </div>
               <p className="max-w-2xl text-base leading-7 text-[#B8CBC2] lg:justify-self-end">
-                El desperdicio y la inseguridad alimentaria no son realidades
-                aisladas: conviven en la misma ciudad, separadas por barreras de
-                información, logística y coordinación.
+                En nuestro recorrido presencial en Corabastos conversamos con{" "}
+                <strong>Luis Fernando Balaguera</strong> (propietario de fruver,
+                trabajador de la central y comprador mayorista) y con
+                trabajadores y cargadores del sector, contrastando el
+                desperdicio diario con las necesidades de albergues, comedores
+                comunitarios y hogares geriátricos de la Comuna 2 de Soacha.
               </p>
             </div>
             <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -471,18 +531,24 @@ export default function App() {
                   </span>
                 </div>
                 <p className="mt-10 text-xs font-extrabold uppercase tracking-[.18em] text-[#68DB98]">
-                  Problemática ambiental
+                  Hallazgos en Corabastos
                 </p>
                 <h3 className="mt-3 text-2xl font-extrabold leading-snug">
-                  Desperdicio comercial y saturación del Relleno Sanitario Doña
-                  Juana.
+                  Contenedores orgánicos de más de 3 metros y riesgos de la
+                  reventa informal.
                 </h3>
+                <p className="mt-4 text-sm leading-6 text-[#C8DBD2]">
+                  Evidenciamos botes y contenedores orgánicos de más de 3 metros
+                  diarios por alta perecibilidad, así como revendedores o
+                  personas que recogen productos ya muy maduros o casi dañados
+                  cuando ya no ofrecen condiciones óptimas para el consumo.
+                </p>
                 <div className="mt-7 flex flex-wrap gap-2">
                   {[
-                    "Emisión de CH₄",
-                    "Huella hídrica",
-                    "Descarte preventivo",
-                    "Impacto ambiental",
+                    "Botes orgánicos +3 m",
+                    "Perecederos de alta rotación",
+                    "Riesgo sanitario informal",
+                    "Pérdidas por merma",
                   ].map((x) => (
                     <span
                       key={x}
@@ -503,18 +569,24 @@ export default function App() {
                   </span>
                 </div>
                 <p className="mt-10 text-xs font-extrabold uppercase tracking-[.18em] text-[#FFE0C1]">
-                  Problemática social
+                  Voz del comerciante y destinatarios
                 </p>
                 <h3 className="mt-3 text-2xl font-extrabold leading-snug">
-                  Inseguridad alimentaria en albergues, geriátricos y
-                  fundaciones vulnerables.
+                  Preferencia por regalar alimentos frescos y aptos a tiempo
+                  antes que botarlos.
                 </h3>
+                <p className="mt-4 text-sm leading-6 text-[#FFF3E6]">
+                  Pese a asumir pérdidas por merma en cada compra, Luis Fernando
+                  Balaguera expresó su disposición a entregar a tiempo lo que
+                  aún está apto para el consumo hacia albergues, comedores
+                  comunitarios y hogares geriátricos de la Comuna 2 de Soacha.
+                </p>
                 <div className="mt-7 flex flex-wrap gap-2">
                   {[
-                    "Pobreza urbana",
-                    "Barreras logísticas",
-                    "Proximidad",
-                    "Vulnerabilidad social",
+                    "Luis Fernando Balaguera",
+                    "Comedores comunitarios",
+                    "Hogares geriátricos",
+                    "Albergues · Comuna 2",
                   ].map((x) => (
                     <span
                       key={x}
@@ -529,11 +601,17 @@ export default function App() {
             <div className="mt-5 grid gap-5 sm:grid-cols-3">
               {[
                 [
-                  "700+",
-                  "palabras de análisis local, nacional y latinoamericano",
+                  "+3 m",
+                  "contenedores orgánicos diarios evidenciados en campo",
                 ],
-                ["3 escalas", "una lectura territorial conectada"],
-                ["1 propósito", "convertir excedentes en oportunidades"],
+                [
+                  "Presencial",
+                  "entrevista sin grabación directa por privacidad solicitada",
+                ],
+                [
+                  "4 ODS",
+                  "ODS 2, 11, 12 y 13 articulados con geolocalización",
+                ],
               ].map(([value, label]) => (
                 <div
                   key={value}
@@ -556,15 +634,15 @@ export default function App() {
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
                 <span className="eyebrow text-[#E67E22]">
-                  Entrada 02 del blog
+                  Despliegue digital y entrevista
                 </span>
                 <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight tracking-tight text-[#19342A] sm:text-5xl">
-                  Un plan para mover ideas y alimentos.
+                  Un plan para mover ideas y rescatar alimentos.
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-6 text-[#6C7E76]">
-                Estrategia de comunicación, conversación experta y validación
-                comunitaria.
+                Publicaciones en @cerodesperdicio.app, webinar comunitario y
+                levantamiento de información en campo.
               </p>
             </div>
 
@@ -572,14 +650,14 @@ export default function App() {
               <div className="flex flex-col justify-between gap-4 border-b border-[#E1EAE4] p-6 sm:flex-row sm:items-center sm:p-8">
                 <div>
                   <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#168C4A]">
-                    Fanpage · Calendario editorial
+                    Instagram · @cerodesperdicio.app
                   </p>
                   <h3 className="mt-2 text-2xl font-extrabold text-[#19342A]">
                     6 publicaciones para activar la conversación
                   </h3>
                 </div>
                 <span className="w-fit rounded-full bg-[#E8F7EE] px-4 py-2 text-xs font-extrabold text-[#168C4A]">
-                  Plan de 3 semanas
+                  Corabastos &amp; Comuna 2 de Soacha
                 </span>
               </div>
               <div className="grid md:grid-cols-[.95fr_1.05fr]">
@@ -651,7 +729,7 @@ export default function App() {
                     <Icon name="calendar" />
                   </span>
                   <span className="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#168C4A]">
-                    Evento online
+                    Webinar comunitario
                   </span>
                 </div>
                 <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">
@@ -692,28 +770,44 @@ export default function App() {
                     <Icon name="people" />
                   </span>
                   <span className="rounded-full bg-white px-3 py-2 text-[10px] font-extrabold uppercase tracking-widest text-[#C8640D]">
-                    Voz experta
+                    Entrevista presencial
                   </span>
                 </div>
                 <h3 className="mt-8 text-2xl font-extrabold text-[#19342A]">
-                  Entrevista: logística de rescate con enfoque comunitario
+                  Luis Fernando Balaguera · Fruver y operación en Corabastos
                 </h3>
                 <p className="mt-3 text-sm leading-6 text-[#6D766C]">
-                  Líder social con experiencia articulando comercios, bancos de
-                  alimentos y organizaciones territoriales.
+                  Entrevista presencial con dueño de fruver, trabajador de la
+                  central y comprador mayorista, junto a consultas a
+                  trabajadores y cargadores sobre gestión de excedentes.
                 </p>
                 <div className="mt-6 rounded-2xl bg-white/70 p-5">
                   <p className="text-[10px] font-extrabold uppercase tracking-widest text-[#C8640D]">
-                    3 preguntas clave
+                    Ejes consultados en campo
                   </p>
                   <ul className="mt-3 space-y-2 text-xs font-bold text-[#4E6259]">
-                    <li>¿Dónde se rompe hoy la cadena de donación?</li>
-                    <li>¿Cómo construimos confianza entre actores?</li>
-                    <li>¿Qué tecnología necesita realmente el territorio?</li>
+                    <li>Volumen semanal de merma y productos aptos perdidos</li>
+                    <li>Horarios y días de mayor acumulación de inventario</li>
+                    <li>Destino de sobrantes y barreras para ofrecer a tiempo</li>
                   </ul>
                 </div>
               </article>
             </div>
+
+            <aside className="mt-8 rounded-2xl border border-[#DCE9E0] bg-white p-6 text-sm leading-7 text-[#536A60]">
+              <strong className="text-[#19342A]">
+                Nota metodológica y de privacidad:{" "}
+              </strong>
+              La entrevista con el señor Luis Fernando Balaguera y el diálogo
+              con trabajadores operativos de los alrededores se realizaron de
+              manera presencial en el territorio. Por solicitud expresa del
+              entrevistado y en respeto a su privacidad y dinámicas laborales
+              dentro de la central de abastos, no se realizó grabación
+              audiovisual directa de su rostro o imagen; los hallazgos se
+              documentaron mediante registro de campo y una pieza audiovisual
+              reconstruida con apoyo de herramientas digitales para fines
+              estrictamente académicos.
+            </aside>
           </div>
         </section>
 
@@ -722,168 +816,177 @@ export default function App() {
             <SectionTitle
               eyebrow="06 · SOSTENIBILIDAD Y ODS"
               title="Innovación digital y Objetivos de Desarrollo Sostenible"
-              description="La Agenda 2030 propone una hoja de ruta compartida para avanzar hacia un desarrollo que integre bienestar social, cuidado ambiental y oportunidades económicas. En Bogotá, nuestro proyecto de rescate alimentario convierte esa visión en conexiones concretas entre comercios, organizaciones sociales y comunidades."
+              description="Rescate Alimentario: Conexión Solidaria articula la geolocalización y la economía circular con los ODS 2, 11, 12 y 13 en el corredor entre Corabastos (Bogotá) y la Comuna 2 de Soacha, orientando alimentos aptos hacia albergues, comedores comunitarios y hogares geriátricos."
             />
 
             <div className="intro-grid mt-12 grid gap-5 sm:grid-cols-2">
-              <article className="group rounded-[2rem] border border-[#DCE9E0] bg-white p-7 shadow-[0_12px_35px_rgba(25,52,42,.045)] transition hover:-translate-y-1 hover:border-[#A8DDBB] sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[#E5F5E9] font-display text-2xl font-bold text-[#168C4A]">02</span>
-                  <span className="rounded-full bg-[#EAF7EE] px-3 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#168C4A]">Hambre Cero</span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">ODS 2 · Alimentos que llegan a quien los necesita</h3>
-                <p className="mt-4 text-sm leading-7 text-[#687B72]">
-                  La plataforma facilita la identificación y conexión de excedentes alimentarios aptos para el consumo con albergues, comedores comunitarios y fundaciones que acompañan a poblaciones vulnerables. Así, alimentos que podrían perderse se convierten en una oportunidad de apoyo nutricional, articulando la oferta de los comercios con necesidades reales del territorio.
-                </p>
-              </article>
-
-              <article className="group rounded-[2rem] border border-[#DCE9E0] bg-white p-7 shadow-[0_12px_35px_rgba(25,52,42,.045)] transition hover:-translate-y-1 hover:border-[#A8DDBB] sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[#FFF0DF] font-display text-2xl font-bold text-[#D66E13]">12</span>
-                  <span className="rounded-full bg-[#FFF3E7] px-3 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#C8640D]">Consumo responsable</span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">ODS 12 · Una economía circular para los alimentos</h3>
-                <p className="mt-4 text-sm leading-7 text-[#687B72]">
-                  El proyecto promueve hábitos de producción y consumo responsables al dar una segunda oportunidad a los excedentes comerciales. Mediante la publicación, clasificación y coordinación de los alimentos disponibles, los comercios pueden reducir la merma, aprovechar mejor sus recursos y participar en un circuito local de economía circular en lugar de desechar productos que aún pueden ser aprovechados.
-                </p>
-              </article>
-
-              <article className="group rounded-[2rem] border border-[#DCE9E0] bg-white p-7 shadow-[0_12px_35px_rgba(25,52,42,.045)] transition hover:-translate-y-1 hover:border-[#A8DDBB] sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[#E8F1F5] font-display text-2xl font-bold text-[#39758B]">11</span>
-                  <span className="rounded-full bg-[#EDF5F8] px-3 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#39758B]">Ciudades sostenibles</span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">ODS 11 · Menos residuos para Bogotá</h3>
-                <p className="mt-4 text-sm leading-7 text-[#687B72]">
-                  Al recuperar alimentos antes de que se conviertan en residuos, la iniciativa contribuye a disminuir la cantidad de materia orgánica que termina en el Relleno Sanitario Doña Juana. La coordinación de rutas y puntos de entrega fortalece una gestión urbana más responsable de los recursos y aporta a una ciudad que aprovecha mejor sus materiales y reduce la presión sobre su sistema de disposición final.
-                </p>
-              </article>
-
-              <article className="group rounded-[2rem] border border-[#DCE9E0] bg-white p-7 shadow-[0_12px_35px_rgba(25,52,42,.045)] transition hover:-translate-y-1 hover:border-[#A8DDBB] sm:p-8">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-[#FCEBE4] font-display text-2xl font-bold text-[#C45C35]">13</span>
-                  <span className="rounded-full bg-[#FFF0E9] px-3 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#B95632]">Acción por el clima</span>
-                </div>
-                <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">ODS 13 · Prevenir emisiones desde el origen</h3>
-                <p className="mt-4 text-sm leading-7 text-[#687B72]">
-                  Cuando los alimentos se descomponen en condiciones anaerobias en los rellenos sanitarios, pueden generar metano (CH<sub>4</sub>), un gas de efecto invernadero. Rescatarlos y aprovecharlos antes de su descarte ayuda a evitar parte de esa descomposición y, con ello, a mitigar emisiones asociadas al desperdicio alimentario. La prevención comienza al conectar oportunamente la oferta con quienes pueden aprovecharla.
-                </p>
-              </article>
+              {odsItems.map((item) => (
+                <article
+                  key={item.code}
+                  className="group rounded-[2rem] border border-[#DCE9E0] bg-white p-7 shadow-[0_12px_35px_rgba(25,52,42,.045)] transition hover:-translate-y-1 hover:border-[#A8DDBB] sm:p-8"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <span
+                      className={`grid size-14 place-items-center rounded-2xl font-display text-2xl font-bold ${item.numClass}`}
+                    >
+                      {item.code}
+                    </span>
+                    <span
+                      className={`rounded-full px-3 py-2 text-[10px] font-extrabold uppercase tracking-[.14em] ${item.badgeClass}`}
+                    >
+                      {item.badge}
+                    </span>
+                  </div>
+                  <h3 className="mt-8 text-2xl font-extrabold leading-snug text-[#19342A]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-7 text-[#687B72]">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
             </div>
-
-            <blockquote className="relative mt-8 overflow-hidden rounded-[2rem] bg-[#19342A] px-7 py-10 text-white sm:px-10 sm:py-12">
-              <Icon name="quote" className="absolute right-7 top-5 size-24 text-white/10 sm:right-10 sm:top-7 sm:size-32" />
-              <div className="relative max-w-4xl">
-                <span className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#68DB98]">Una mirada ética sobre la ingeniería</span>
-                <p className="mt-5 font-display text-2xl leading-snug tracking-tight sm:text-3xl lg:text-4xl">
-                  “La ingeniería de software cobra sentido social cuando deja de construir soluciones aisladas y empieza a tejer capacidades en el territorio: escucha a las comunidades, conecta recursos y convierte la innovación en bienestar compartido.”
-                </p>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-[#B8CBC2]">
-                  Diseñar esta herramienta implica asumir que cada decisión tecnológica tiene consecuencias humanas y ambientales. Su valor no está solo en el código, sino en la posibilidad de fortalecer redes de solidaridad y cuidado en Bogotá.
-                </p>
-              </div>
-            </blockquote>
           </div>
         </section>
 
         <section
           id="reflexion"
-          className="scroll-mt-20 px-5 py-12 lg:px-8 lg:py-20"
+          className="scroll-mt-20 border-t border-[#DDE8E1] bg-white py-24 lg:py-32"
         >
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-[#E67E22] px-7 py-16 text-white sm:px-14 lg:px-20 lg:py-24">
-            <Icon
-              name="quote"
-              className="absolute right-10 top-8 size-36 text-white/10"
+          <div className="mx-auto max-w-7xl px-5 lg:px-8">
+            <SectionTitle
+              eyebrow="Entrega 4 · Consolidado final"
+              title="Conclusiones y compromiso ético desde el territorio"
+              description="Síntesis de aprendizaje personal, profesional como ingeniero de software y comunitario-ciudadano en UNIMINUTO."
             />
-            <div className="relative max-w-4xl">
-              <span className="text-xs font-extrabold uppercase tracking-[.2em] text-[#FFE0C0]">
-                08 · CONCLUSIONES · RESPONSABILIDAD SOCIAL
-              </span>
-              <blockquote className="mt-7 font-display text-3xl leading-[1.25] tracking-tight sm:text-4xl lg:text-5xl">
-                “Entendí que la tecnología no transforma por sí sola: transforma
-                cuando escucha, conecta y pone la dignidad humana en el centro.”
-              </blockquote>
-              <p className="mt-8 max-w-2xl text-base leading-7 text-[#FFF1E5]">
-                Como estudiante de Ingeniería de Software, este proyecto me
-                invita a diseñar con empatía. Cada decisión técnica también es
-                una decisión ética: puede acercar recursos, reconocer realidades
-                y fortalecer redes de cuidado.
-              </p>
-              <div className="mt-9 flex items-center gap-4">
-                <span className="grid size-12 place-items-center rounded-full bg-white font-display text-lg font-bold text-[#E67E22]">
-                  SL
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+              <article className="rounded-[2rem] border border-[#DCE9E0] bg-[#FBFCF8] p-7 sm:p-9">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#EAF7EE] px-3 py-1.5 text-xs font-extrabold text-[#168C4A]">
+                  <Icon name="quote" className="size-4" /> Conclusión general
                 </span>
-                <div>
-                  <strong className="block">
-                    Santiago Steven López Sanabria
-                  </strong>
-                  <span className="text-xs font-semibold text-[#FFE0C0]">
-                    Ingeniería de Software · ID 1115785
-                  </span>
-                </div>
+                <p className="mt-6 text-sm leading-7 text-[#3B5248]">
+                  Trabajar directamente en el territorio confirma que las
+                  soluciones tecnológicas ganan pertinencia y legitimidad cuando
+                  nacen de escuchar a quienes sostienen la cadena de
+                  abastecimiento y a quienes enfrentan las carencias diarias. La
+                  experiencia en Corabastos y la Comuna 2 de Soacha demostró
+                  que el desperdicio de alimentos frescos convive con la
+                  urgencia social, pero también con una disposición solidaria
+                  real por parte de comerciantes dispuestos a donar a tiempo lo
+                  que aún está en buen estado.
+                </p>
+                <p className="mt-4 text-sm leading-7 text-[#3B5248]">
+                  Para mi formación como ingeniero de software y agente social,
+                  este proceso deja un aprendizaje claro: diseñar sistemas útiles
+                  implica atender las restricciones reales del entorno, actuar
+                  con rigor ético y poner el desarrollo tecnológico al servicio de
+                  la dignidad humana, la sostenibilidad ambiental y el bienestar
+                  comunitario.
+                </p>
+              </article>
+
+              <div className="grid gap-4">
+                {[
+                  [
+                    "Aprendizaje personal",
+                    "Mayor sensibilidad social, empatía y escucha activa frente al contraste entre el desperdicio diario y las necesidades alimentarias del territorio.",
+                  ],
+                  [
+                    "Aprendizaje profesional",
+                    "En ingeniería de software, la tecnología adquiere sentido cuando se diseña para las condiciones reales de los usuarios, sus tiempos operativos y su logística.",
+                  ],
+                  [
+                    "Aprendizaje comunitario-ciudadano",
+                    "La transformación social exige corresponsabilidad y redes entre comerciantes, comedores comunitarios, albergues, hogares geriátricos y ciudadanía.",
+                  ],
+                ].map(([heading, body]) => (
+                  <div
+                    key={heading}
+                    className="rounded-2xl border border-[#DCE9E0] bg-[#FBFCF8] p-6"
+                  >
+                    <h3 className="text-base font-extrabold text-[#19342A]">
+                      {heading}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#62756D]">
+                      {body}
+                    </p>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            <div className="mt-8 rounded-[2rem] border border-[#DCE9E0] bg-[#FBFCF8] p-7 sm:p-8">
+              <h3 className="text-lg font-extrabold text-[#19342A]">
+                Evidencias y enlaces del proyecto
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-[#3B5248]">
+                <li>
+                  <strong>Publicación de entrevista (Instagram):</strong>{" "}
+                  <a
+                    href="https://www.instagram.com/p/DgrVCwsAaC2/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#168C4A] underline"
+                  >
+                    https://www.instagram.com/p/DgrVCwsAaC2/
+                  </a>
+                </li>
+                <li>
+                  <strong>Instagram del proyecto (@cerodesperdicio.app):</strong>{" "}
+                  <a
+                    href="https://www.instagram.com/rescatealimentario.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#168C4A] underline"
+                  >
+                    https://www.instagram.com/rescatealimentario.app/
+                  </a>
+                </li>
+                <li>
+                  <strong>Video de autoevaluación (Semana 6 · YouTube):</strong>{" "}
+                  <a
+                    href="https://youtu.be/gowq11V7HOU"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#168C4A] underline"
+                  >
+                    https://youtu.be/gowq11V7HOU
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="mt-16 bg-[#122C23] text-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.2fr_.8fr_.6fr] lg:px-8">
+      <footer className="border-t border-[#DDE8E1] bg-[#19342A] py-10 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 text-sm sm:flex-row sm:items-center lg:px-8">
           <div>
-            <a href="#" className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-[#2ECC71]">
-                <Icon name="leaf" />
-              </span>
-              <strong className="text-sm tracking-wide">
-                RESCATE ALIMENTARIO
-              </strong>
-            </a>
-            <p className="mt-5 max-w-sm text-sm leading-6 text-[#9FB6AD]">
-              Humanidades digitales al servicio de una Bogotá más solidaria,
-              circular y consciente.
-            </p>
+            <strong className="font-extrabold">
+              Rescate Alimentario: Conexión Solidaria
+            </strong>
+            <span className="ml-2 text-[#AFC3BA]">
+              · UNIMINUTO · @cerodesperdicio.app
+            </span>
           </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#67D996]">
-              Afiliación
-            </p>
-            <p className="mt-4 text-sm font-bold">UNIMINUTO</p>
-            <p className="mt-1 text-sm text-[#9FB6AD]">
-              Práctica en Responsabilidad Social
-            </p>
+          <div className="flex items-center gap-4 text-[#AFC3BA]">
             <a
-              href="#"
-              className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-[#E67E22] underline-offset-4"
+              href="https://www.instagram.com/p/DgrVCwsAaC2/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-white"
             >
-              Referencias APA <Icon name="arrow" className="size-4" />
+              <Icon name="instagram" className="size-4" /> Entrevista IG
             </a>
-          </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[.18em] text-[#67D996]">
-              Sigue la campaña
-            </p>
-            <div className="mt-4 flex gap-3">
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:border-[#2ECC71] hover:text-[#67D996]"
-              >
-                <Icon name="instagram" className="size-5" />
-              </a>
-              <a
-                href="#"
-                aria-label="LinkedIn"
-                className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:border-[#2ECC71] hover:text-[#67D996]"
-              >
-                <Icon name="linkedin" className="size-5" />
-              </a>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-[11px] font-semibold text-[#79948A] sm:flex-row sm:justify-between lg:px-8">
-            <span>© 2025 Rescate Alimentario: Conexión Solidaria</span>
-            <span>Proyecto académico · Semana 2</span>
+            <a
+              href="https://youtu.be/gowq11V7HOU"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white"
+            >
+              Autoevaluación Sem. 6
+            </a>
           </div>
         </div>
       </footer>
